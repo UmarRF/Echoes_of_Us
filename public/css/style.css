@@ -1,0 +1,312 @@
+:root {
+    --primary: #00ffff;
+    --secondary: #9d00ff;
+    --bg-dark: #0a0a12;
+    --glass-bg: rgba(20, 20, 30, 0.6);
+    --glass-border: rgba(0, 255, 255, 0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
+body { 
+    background-color: #141b29;
+    background-image: url('../images/sky-background.png'); /* Pastikan file gambarnya ada */
+    background-size: cover;
+    background-position: center;
+    color: #fff; 
+    overflow: hidden; 
+    height: 100vh; 
+}
+
+#bg-particles { position: absolute; top: 0; left: 0; z-index: -1; width: 100%; height: 100%; }
+
+.view { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; }
+.view.hidden { opacity: 0; pointer-events: none; }
+.view.active { opacity: 1; pointer-events: auto; }
+
+/* TYPOGRAPHY & NEON GLOW EFFECTS */
+.glow-text { 
+    font-size: 8rem; 
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--secondary), 0 0 30px var(--primary); 
+    letter-spacing: 10px; 
+    margin-bottom: 2rem; 
+    text-transform: uppercase;
+    font-weight: 900;
+    line-height: 1;
+}
+.glow-text.mega { font-size: 6rem; }
+.text-center { text-align: center; }
+
+.pause-title { 
+    font-size: 2.5rem; 
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--secondary); 
+    margin-bottom: 2rem; 
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* Buttons & Pulse */
+.btn-pulse { 
+    background: transparent; 
+    color: var(--primary); 
+    border: 2px solid var(--primary); 
+    padding: 15px 40px; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    border-radius: 30px; 
+    box-shadow: 0 0 15px var(--primary) inset, 0 0 15px var(--primary); 
+    animation: pulse 2s infinite; 
+    transition: all 0.3s; 
+    font-weight: bold;
+}
+.btn-pulse:hover { 
+    background: var(--primary); 
+    color: #000; 
+    box-shadow: 0 0 30px var(--primary) inset, 0 0 30px var(--primary); 
+    transform: scale(1.05); 
+}
+
+@keyframes pulse { 
+    0% { box-shadow: 0 0 10px var(--primary) inset, 0 0 10px var(--primary); } 
+    50% { box-shadow: 0 0 20px var(--primary) inset, 0 0 20px var(--primary); } 
+    100% { box-shadow: 0 0 10px var(--primary) inset, 0 0 10px var(--primary); } 
+}
+
+/*MENU LAYOUT (SPLIT SCREEN)*/
+.glass-panel { background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 15px; padding: 2rem; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); }
+.menu-panel { max-width: 900px; width: 95%; }
+.menu-layout { display: flex; gap: 2rem; margin-top: 1.5rem; height: 60vh; width: 100%; }
+
+/* --- MEMATIKAN EFEK CENTER DARI CSS LAMA KHUSUS MENU INI --- */
+#view-menu.active { display: block; } 
+
+.full-screen-layout {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    text-align: left; /* Mengembalikan teks ke kiri */
+}
+
+/* --- KOLOM KIRI (Panel Gelap) --- */
+.left-panel {
+    width: 45%;
+    height: 100%;
+    background: rgba(35, 40, 52, 0.95);
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+    z-index: 10;
+    position: relative;
+    transition: background 0.4s ease-in-out;
+}
+
+.top-bar { display: flex; gap: 10px; margin-bottom: 30px; }
+.top-bar { display: flex; margin-bottom: 30px; }
+
+/* Kolom input search */
+.search-bar { 
+    flex: 1; 
+    background: #e0eaf5; 
+    padding: 12px 20px; 
+    border-radius: 12px; 
+    color: #141b29; /* Teks warna gelap */
+    font-weight: bold; 
+    border: 3px solid #141b29;
+    font-size: 1rem;
+    outline: none; /* Hilangkan garis biru bawaan browser */
+}
+/* Efek menyala saat kolom diklik/mengetik */
+.search-bar:focus {
+    border-color: #5a8bd4;
+}
+.list-container { flex: 1; overflow-y: auto; padding-right: 15px; margin-bottom: 60px;}
+
+.btn-back-figma { 
+    position: absolute; bottom: 30px; left: 40px;
+    background: #b8cde6; border: 3px solid #141b29; border-radius: 12px;
+    padding: 10px 25px; font-weight: bold; font-size: 1.5rem; cursor: pointer; color: #141b29;
+}
+
+/* --- ITEM LAGU --- */
+.song-card {
+    display: flex; align-items: center; gap: 15px;
+    padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer; position: relative; transition: background 0.2s;
+}
+.song-card:hover { background: rgba(255,255,255,0.05); }
+.song-card::before { content: ''; position: absolute; left: 0; top: 15px; bottom: 15px; width: 5px; background: #5a8bd4; }
+.song-card img { width: 55px; height: 55px; object-fit: cover; margin-left: 15px; border-radius: 4px; }
+.song-card h3 { color: #fff; font-size: 1.1rem; margin: 0 0 5px 0; font-weight: bold; }
+.song-card p { color: #a0a5b5; margin: 0; letter-spacing: 2px; }
+
+/* Kapsul Aktif */
+.song-card.active {
+    background: linear-gradient(90deg, #b8cde6, #8fa7cf);
+    border: 3px solid #141b29; border-radius: 15px;
+    padding: 12px 15px; margin: 10px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.song-card.active::before { display: none; }
+.song-card.active img { border-radius: 50%; border: 3px solid #141b29; margin-left: 0; width: 65px; height: 65px; }
+.song-card.active h3 { color: #141b29; text-shadow: none; font-weight: 900;}
+.song-card.active p { color: #141b29; font-weight: bold;}
+
+/* --- KOLOM KANAN (Vinyl & Overlay) --- */
+.right-panel {
+    width: 55%; height: 100%; position: relative; overflow: hidden;
+}
+
+.giant-vinyl {
+    position: absolute; top: 50%; left: -350px; transform: translateY(-50%);
+    width: 1000px; height: 1000px; display: flex; align-items: center; justify-content: center;
+}
+.v-disc { width: 100%; height: 100%; animation: spin 6s linear infinite; }
+.v-cover { position: absolute; width: 320px; height: 320px; border-radius: 50%; border: 5px solid #141b29; object-fit: cover; }
+
+.info-overlay {
+    position: absolute; top: 50%; right: 8%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: flex-start;
+    background: rgba(35, 40, 52, 0.85); padding: 40px; border-radius: 20px;
+    backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.1);
+}
+.info-overlay.hidden { display: none; }
+.info-title { font-size: 2.2rem; color: #fff; margin: 0 0 20px 0; font-weight: 900; }
+
+.score-row { display: flex; align-items: center; gap: 30px; margin-bottom: 20px; }
+.score-numbers span { color: #a0a5b5; font-size: 1rem; text-transform: uppercase; }
+#detail-score { font-size: 2.5rem; color: #fff; font-weight: 900; letter-spacing: 2px; margin-top: 5px;}
+.grade-text { font-size: 5rem; color: #84cc5c; font-weight: 900; line-height: 1; text-shadow: 3px 3px 0 #141b29; }
+
+.btn-start-figma {
+    background: #e0eaf5; color: #141b29; font-size: 1.5rem; font-weight: 900;
+    padding: 15px 50px; border-radius: 12px; border: 4px solid #141b29;
+    cursor: pointer; box-shadow: 0 6px 0 #141b29; transition: all 0.1s;
+}
+.btn-start-figma:active { transform: translateY(6px); box-shadow: 0 0 0 #141b29; }
+
+/*GAMEPLAY & HUD*/
+#hud { position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; text-shadow: 0 0 5px var(--primary); z-index: 10; }
+#game-canvas { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+#judgment-text { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; font-weight: bold; opacity: 0; pointer-events: none; z-index: 10; }
+
+#pause-menu { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; display: flex; flex-direction: column; align-items: center; width: 350px; }
+#pause-menu.hidden { display: none; }
+.mb-2 { margin-bottom: 1.5rem; width: 100%; }
+#btn-exit { width: 100%; border-color: #ff0055; color: #ff0055; box-shadow: 0 0 15px #ff0055 inset, 0 0 15px #ff0055; }
+#btn-exit:hover { background: #ff0055; color: #fff; box-shadow: 0 0 30px #ff0055 inset, 0 0 30px #ff0055; }
+
+.anim-pop { animation: pop 0.3s ease-out forwards; }
+@keyframes pop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+.shake { animation: shake 0.2s; }
+@keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 50% { transform: translate(-3px, 0px) rotate(1deg); } 100% { transform: translate(1px, -1px) rotate(0deg); } }
+
+#touch-controls { position: absolute; bottom: 0; left: 0; width: 100%; height: 25%; display: flex; z-index: 20; }
+.touch-lane { flex: 1; border-right: 1px solid rgba(255,255,255,0.1); background: linear-gradient(to top, rgba(0, 255, 255, 0.2), transparent); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; font-size: 2.5rem; color: rgba(255,255,255,0.5); font-weight: bold; }
+.touch-lane:active { background: linear-gradient(to top, rgba(157, 0, 255, 0.6), transparent); color: #fff; }
+
+@media (max-width: 768px) {
+    .menu-layout { flex-direction: column; height: 50vh; }
+    .decoration-container { display: none; }
+    .glow-text { font-size: 2.5rem; }
+    .glow-text.mega { font-size: 4rem; }
+}
+
+/* --- MESIN PEMUTAR VINYL --- */
+@keyframes spin { 
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); } 
+}
+
+.v-disc { 
+    width: 100%; 
+    height: 100%; 
+    /* Pastikan animasi spin berjalan */
+    animation: spin 6s linear infinite; 
+}
+
+/* Menyembunyikan cover vinyl saat belum ada lagu yang dipilih */
+.v-cover.hidden { 
+    display: none; 
+}
+
+/* --- PERBAIKAN BUBBLE STATISTIK (6, 10, 18) --- */
+.stats-row { 
+    display: flex; /* Bikin angkanya berjejer menyamping */
+    gap: 15px; 
+    margin-bottom: 30px; 
+}
+.stat-bubble { 
+    width: 45px; 
+    height: 45px; 
+    border-radius: 50%; /* Bikin bentuknya jadi bulat */
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-weight: bold; 
+    color: #fff; 
+    font-size: 1.2rem;
+    border: 3px solid rgba(255,255,255,0.2); 
+}
+/* Warna bawaan dari Figma */
+.stat-bubble.green { background: #84cc5c; }
+.stat-bubble.blue { background: #4a778c; }
+.stat-bubble.red { background: #662b32; }
+
+/* --- KONTROL KANAN ATAS (SETTING) --- */
+.top-right-controls {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    display: flex;
+    gap: 15px;
+    z-index: 20; /* Pastikan di atas piringan hitam */
+}
+
+/* Desain tombol mirip Figma */
+.btn-figma-small {
+    background: #e0eaf5;
+    color: #141b29;
+    border: 3px solid #141b29;
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #141b29;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-figma-small.icon-only {
+    padding: 8px 15px;
+    font-size: 1.2rem;
+}
+.btn-figma-small:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #141b29;
+}
+
+/* Kotak Slider Volume */
+.volume-popover {
+    position: absolute;
+    top: 60px; /* Muncul tepat di bawah tombol setting */
+    right: 60px;
+    background: rgba(35, 40, 52, 0.95);
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.volume-popover.hidden {
+    display: none;
+}
+#volume-slider {
+    cursor: pointer;
+}

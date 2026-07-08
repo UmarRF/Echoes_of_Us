@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Echoes of Us</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="app">
+        
+        <section id="view-landing" class="view active">
+            <h1 class="glow-text">ECHOES OF US</h1>
+            <button id="btn-start" class="btn-pulse">TAP TO START</button>
+        </section>
+
+        <section id="view-mode" class="view hidden">
+            <div class="glass-panel text-center" style="max-width: 500px; width: 90%;">
+                <h2 class="glow-text" style="font-size: 2.5rem; margin-bottom: 2.5rem;">SELECT MODE</h2>
+                <div style="display: flex; flex-direction: column; gap: 1.5rem; width: 100%;">
+                    <button id="btn-mode-arcade" class="btn-pulse">ARCADE MODE</button>
+                    <button id="btn-mode-story" class="btn-pulse" style="border-color: #ff0055; color: #ff0055; box-shadow: 0 0 15px #ff0055 inset, 0 0 15px #ff0055;">STORY MODE</button>
+                </div>
+                <button id="btn-back-to-landing" class="btn-pulse" style="margin-top: 3rem; padding: 8px 20px; font-size: 1rem;">BACK</button>
+            </div>
+        </section>
+
+       <section id="view-menu" class="view hidden">
+            <div class="full-screen-layout">
+                
+                <div class="left-panel">
+
+                    <div class="top-bar">
+                    <input type="text" id="search-input" class="search-bar" placeholder="🔍 Search song...">
+                    </div>
+
+                    <div id="song-list" class="list-container"></div>
+                    
+                    <button id="btn-back-to-mode" class="btn-back-figma">↩</button>
+                </div>
+
+                <div class="right-panel">
+                    <div class="top-right-controls">
+                    <button id="btn-settings" class="btn-figma-small">Setting</button>
+                    <button class="btn-figma-small icon-only">☰</button>
+
+                    <div id="volume-popover" class="volume-popover hidden">
+                        <label for="volume-slider">Music Volume</label>
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+                    </div>
+                </div>
+                    <div class="giant-vinyl">
+                        <img src="images/vinyl-base.png" alt="Vinyl" class="v-disc">
+                        <img src="images/default-cover.png" alt="Cover" id="current-vinyl-cover" class="v-cover hidden">
+                    </div>
+
+                    <div id="song-detail-overlay" class="info-overlay hidden">
+                        <h2 id="detail-title" class="info-title">Title</h2>
+                        
+                        <div class="score-row">
+                            <div class="score-numbers">
+                                <span>Score</span>
+                                <div id="detail-score">000000</div>
+                            </div>
+                            <div id="detail-grade" class="grade-text">D</div>
+                        </div>
+
+                        <div class="stats-row">
+                            <div class="stat-bubble green">6</div>
+                            <div class="stat-bubble blue">10</div>
+                            <div class="stat-bubble red">18</div>
+                        </div>
+
+                        <button id="btn-play-now" class="btn-start-figma">Start!</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="view-story" class="view hidden">
+            <div class="glass-panel text-center" style="max-width: 600px; width: 90%;">
+                <h1 class="glow-text" style="font-size: 3rem; color: #ff0055; text-shadow: 0 0 10px #ff0055, 0 0 20px var(--secondary);">STORY MODE</h1>
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem; color: #fff; font-weight: bold;">Chapter 1: The Echo of Awakening</p>
+                <p style="color: #aaa; font-style: italic; margin-bottom: 3rem; line-height: 1.6;">
+                    "Di dunia yang sunyi ini, melodi lama mulai terdengar kembali..." <br>
+                </p>
+                <button id="btn-story-to-mode" class="btn-pulse">BACK TO MODES</button>
+            </div>
+        </section>
+
+        <section id="view-game" class="view hidden">
+            <div id="hud">
+                <div class="hud-item">SCORE: <span id="hud-score">0</span></div>
+                <div class="hud-item">COMBO: <span id="hud-combo">0</span></div>
+                <div class="hud-item">ACC: <span id="hud-acc">100%</span></div>
+            </div>
+            
+            <div id="judgment-text"></div>
+            
+            <div id="pause-menu" class="glass-panel hidden">
+                <h2 class="pause-title text-center">PAUSED</h2>
+                <button id="btn-resume" class="btn-pulse mb-2">RESUME</button>
+                <button id="btn-exit" class="btn-pulse">EXIT TO MENU</button>
+            </div>
+
+            <canvas id="game-canvas"></canvas>
+            
+            <div id="touch-controls">
+                <div class="touch-lane" data-lane="0">&larr;</div>
+                <div class="touch-lane" data-lane="1">&darr;</div>
+                <div class="touch-lane" data-lane="2">&uarr;</div>
+                <div class="touch-lane" data-lane="3">&rarr;</div>
+            </div>
+        </section>
+        
+        <section id="view-result" class="view hidden">
+            <div class="glass-panel text-center">
+                <h2 id="res-grade" class="glow-text mega">S</h2>
+                <p>Score: <span id="res-score">0</span></p>
+                <p>Max Combo: <span id="res-combo">0</span></p>
+                <p>Accuracy: <span id="res-acc">0</span>%</p>
+                <button id="btn-back" class="btn-pulse mt-2">BACK TO MENU</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
